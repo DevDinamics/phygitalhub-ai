@@ -1,0 +1,69 @@
+---
+import { Building2, TrendingUp, Code2, Rocket, GraduationCap } from 'lucide-react';
+
+const profiles = [
+  {
+    title: 'Empresarios y directivos',
+    desc: 'Identifica oportunidades de innovación y entiende cómo la IA puede contribuir a los objetivos de tu organización.',
+    icon: Building2,
+    fullWidth: false,
+  },
+  {
+    title: 'Líderes de negocio',
+    desc: 'Descubre aplicaciones para mejorar procesos, productos, servicios y experiencias de tus clientes.',
+    icon: TrendingUp,
+    fullWidth: false,
+  },
+  {
+    title: 'Equipos de tecnología',
+    desc: 'Explora herramientas, evalúa alternativas y conecta con especialistas para desarrollar nuevas soluciones.',
+    icon: Code2,
+    fullWidth: false,
+  },
+  {
+    title: 'Emprendedores y startups',
+    desc: 'Desarrolla ideas, conoce potenciales aliados y genera nuevas oportunidades de colaboración.',
+    icon: Rocket,
+    fullWidth: false,
+  },
+  {
+    title: 'Profesionales y estudiantes',
+    desc: 'Amplía tus conocimientos, desarrolla nuevas habilidades y conecta con la comunidad tecnológica y empresarial.',
+    icon: GraduationCap,
+    fullWidth: true,
+  },
+];
+---
+
+<section id="ecosistema" class="bg-[#f5f5f2] text-[#10100f] py-[clamp(75px,7.5vw,120px)]">
+  <div class="w-[min(88%,1232px)] mx-auto">
+    <h2 class="text-[clamp(30px,3.8vw,54px)] font-semibold tracking-[-0.045em] leading-[1.09] max-w-[760px] mb-10 text-balance">
+      Un espacio para quienes quieren aprovechar la inteligencia artificial
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-[18px]">
+      {profiles.map((profile) => {
+        const Icon = profile.icon;
+        return (
+          <article
+            class:list={[
+              'bg-white border border-[#e3e3df] rounded-[16px] px-7 py-6 sm:px-8 sm:py-7',
+              profile.fullWidth && 'md:col-span-2',
+            ]}
+          >
+            <Icon
+              className="w-[26px] h-[26px] text-[#e7430c] mb-3.5"
+              strokeWidth={1.65}
+            />
+            <h3 class="text-[20px] sm:text-[21px] font-semibold tracking-[-0.03em] leading-[1.25] text-[#10100f] mb-1.5">
+              {profile.title}
+            </h3>
+            <p class="text-[#535352] text-[15px] sm:text-[16px] leading-[1.5]">
+              {profile.desc}
+            </p>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,143 @@
+---
+const experiences = [
+  {
+    title: 'Experimenta',
+    desc: 'Interactúa con soluciones de inteligencia artificial y descubre cómo pueden aplicarse en diferentes industrias y procesos empresariales.',
+    badgeBg: 'bg-[#e2edf5]',
+    badgeText: 'text-[#245d86]',
+    accentBorder: 'hover:border-[#245d86]/40',
+    tag: '01 · Exploración',
+    // Mismo path SVG exacto del HTML original
+    path: 'M3 8V5Q3 3 5 3H8M16 3H19Q21 3 21 5V8M3 16V19Q3 21 5 21H8M16 21H19Q21 21 21 19V16M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12M12 11V13',
+  },
+  {
+    title: 'Crea',
+    desc: 'Trabaja con especialistas para identificar oportunidades, explorar alternativas y diseñar soluciones para los retos de tu empresa.',
+    badgeBg: 'bg-[#daece4]',
+    badgeText: 'text-[#2c6b4d]',
+    accentBorder: 'hover:border-[#2c6b4d]/40',
+    tag: '02 · Co-creación',
+    path: 'M9 17C9 14 5 13 5 9A7 7 0 1 1 19 9C19 13 15 14 15 17ZM10 21H14M12 17V12L10 10M12 12L14 10',
+  },
+  {
+    title: 'Aprende',
+    desc: 'Desarrolla los conocimientos y habilidades que necesitas para aprovechar la inteligencia artificial en tu profesión u organización.',
+    badgeBg: 'bg-[#f5e8ce]',
+    badgeText: 'text-[#885811]',
+    accentBorder: 'hover:border-[#885811]/40',
+    tag: '03 · Formación',
+    path: 'M1 9L12 4L23 9L12 14ZM5 11V17Q12 22 19 17V11M22 10V16',
+  },
+  {
+    title: 'Conecta',
+    desc: 'Forma parte de una comunidad que reúne a empresas, emprendedores, especialistas y profesionales interesados en la innovación.',
+    badgeBg: 'bg-[#ebe4f6]',
+    badgeText: 'text-[#694998]',
+    accentBorder: 'hover:border-[#694998]/40',
+    tag: '04 · Comunidad',
+    path: 'M9 2H15V8H9ZM2 16H8V22H2ZM16 16H22V22H16ZM12 8V12M5 16V12H19V16',
+  },
+];
+---
+
+<section id="experiencias" class="bg-[#f5f5f2] text-[#10100f] py-[clamp(75px,7.5vw,120px)]">
+  <div class="w-[min(88%,1232px)] mx-auto grid grid-cols-1 lg:grid-cols-[40fr_54fr] gap-11 lg:gap-[6%] items-start">
+    <!-- Columna Izquierda (Sticky en desktop para lectura fluida) -->
+    <div class="lg:sticky lg:top-28">
+      <h2 class="text-[clamp(30px,3.65vw,54px)] font-semibold leading-[1.1] tracking-[-0.045em] mb-6 text-balance">
+        Descubre todo lo que puedes hacer con IA
+      </h2>
+      <p class="text-[#535352] text-[17px] sm:text-[18px] leading-[1.54] max-w-[740px] text-pretty">
+        Un espacio para explorar nuevas posibilidades, desarrollar ideas y conectar con quienes pueden ayudarte a hacerlas realidad.
+      </p>
+
+      <!-- Indicador interactivo sutil -->
+      <div class="hidden lg:flex items-center gap-2 mt-8 text-xs font-semibold tracking-wider uppercase text-[#535352]">
+        <span class="w-2 h-2 rounded-full bg-[#fe490e] animate-pulse"></span>
+        <span id="exp-status">4 pilares de experiencia</span>
+      </div>
+    </div>
+
+    <!-- Columna Derecha: Lista de experiencias interactiva -->
+    <div class="verbs-list" data-verbs>
+      {experiences.map((item, index) => (
+        <article
+          tabindex="0"
+          data-tag={item.tag}
+          class:list={[
+            'verb-item group relative flex flex-col min-[361px]:flex-row gap-3.5 sm:gap-[22px] rounded-2xl transition-all duration-300 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#fe490e]',
+            index > 0 && 'mt-[26px] pt-[26px] border-t border-[#d5d5d1]',
+          ]}
+        >
+          <!-- Contenedor del ícono con colores exactos del HTML original -->
+          <span
+            class:list={[
+              'w-[42px] h-[42px] sm:w-[56px] sm:h-[56px] rounded-[11px] sm:rounded-[14px] grid place-items-center shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3',
+              item.badgeBg,
+              item.badgeText,
+            ]}
+          >
+            <svg
+              class="w-6 h-6 sm:w-[30px] sm:h-[30px] fill-none stroke-current stroke-[1.65] stroke-linecap-round stroke-linejoin-round transition-transform duration-300 group-hover:scale-110"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+            >
+              <path d={item.path} />
+            </svg>
+          </span>
+
+          <!-- Contenido de texto con desplazamiento suave -->
+          <div class="min-w-0 transition-transform duration-300 group-hover:translate-x-1.5">
+            <div class="flex items-center justify-between gap-2 mb-[10px]">
+              <h3 class="text-[21px] sm:text-[clamp(22px,1.8vw,27px)] font-semibold leading-[1.2] tracking-[-0.03em] text-[#10100f] group-hover:text-[#b93304] transition-colors">
+                {item.title}
+              </h3>
+              <span class="text-xs font-medium text-[#535352] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-300">
+                {item.tag}
+              </span>
+            </div>
+            <p class="text-[#535352] text-[16px] sm:text-[17px] leading-[1.54] text-pretty">
+              {item.desc}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Efecto de enfoque sutil: al hacer hover sobre la lista, los ítems no seleccionados atenúan ligeramente su opacidad */
+  .verbs-list:hover .verb-item:not(:hover) {
+    opacity: 0.65;
+  }
+  .verb-item {
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+</style>
+
+<script>
+  const items = document.querySelectorAll<HTMLElement>('.verb-item');
+  const statusEl = document.getElementById('exp-status');
+
+  items.forEach((item) => {
+    const updateStatus = () => {
+      if (statusEl && item.dataset.tag) {
+        statusEl.textContent = item.dataset.tag;
+        statusEl.classList.add('text-[#10100f]');
+      }
+    };
+
+    const resetStatus = () => {
+      if (statusEl) {
+        statusEl.textContent = '4 pilares de experiencia';
+        statusEl.classList.remove('text-[#10100f]');
+      }
+    };
+
+    item.addEventListener('mouseenter', updateStatus);
+    item.addEventListener('focus', updateStatus);
+    item.addEventListener('mouseleave', resetStatus);
+    item.addEventListener('blur', resetStatus);
+  });
+</script>

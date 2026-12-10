@@ -1,0 +1,44 @@
+---
+import { ArrowRight, MapPin } from 'lucide-react';
+---
+
+<section class="relative overflow-hidden bg-[#faf9f6] text-[#131312] border-b border-[#ebe9e4] p-0">
+  <div class="w-[min(88%,1232px)] max-lg:w-[90%] max-sm:w-[89%] mx-auto md:flex md:items-center">
+    <!-- Columna de Texto (Copy) -->
+    <div class="relative z-10 w-full md:w-[51.5%] pt-[44px] pb-[35px] md:py-[clamp(64px,7.3vw,120px)]">
+      <h1 class="m-0 font-semibold text-[#131312] text-[clamp(32px,9.35vw,58px)] md:text-[clamp(44px,4.55vw,67px)] leading-[1.06] tracking-[-0.052em]">
+        Donde la <span class="block">inteligencia artificial</span>
+        <em class="not-italic block text-inherit">toma forma</em>
+      </h1>
+
+      <p class="mt-[18px] md:mt-[22px] mb-0 max-w-[550px] md:max-w-[min(94%,510px)] text-[17px] md:text-[clamp(18px,1.47vw,21px)] leading-[1.52] text-[#3d3b37] text-pretty">
+        Un centro de innovación donde puedes experimentar con inteligencia artificial, descubrir sus aplicaciones y desarrollar soluciones para tu empresa.
+      </p>
+
+      <a
+        href="#hub"
+        class="inline-flex items-center justify-center bg-[#fe490e] hover:bg-[#bc3304] focus-visible:bg-[#bc3304] text-white font-bold text-[16px] sm:text-[19px] tracking-[-0.015em] min-h-[52px] sm:min-h-[56px] px-[15px] sm:px-[24px] py-[14px] sm:py-[15px] gap-[10px] sm:gap-[24px] rounded-[8px] mt-[26px] sm:mt-[34px] transition-colors duration-200"
+      >
+        <span>Conoce el Phygital Hub</span>
+        <ArrowRight className="w-[20px] h-[20px] stroke-[2] shrink-0" aria-hidden="true" />
+      </a>
+
+      <div class="flex items-center gap-[8px] text-[14px] sm:text-[15px] font-medium text-[#44413e] mt-[16px] sm:mt-[22px]">
+        <MapPin className="w-[16px] sm:w-[18px] h-[16px] sm:h-[18px] text-[#35322f] stroke-[1.65] shrink-0" aria-hidden="true" />
+        <span>MIND · Guadalajara, Jalisco</span>
+      </div>
+    </div>
+
+    <!-- Escena Lateral (Scene) -->
+    <div class="relative md:absolute md:inset-y-0 md:right-0 md:left-[54%] w-[112.5%] -ml-[6.25%] md:w-auto md:ml-0 aspect-[1.65] md:aspect-auto overflow-hidden rounded-bl-[46px] md:rounded-bl-[clamp(60px,7vw,116px)] bg-[#e4ded5]">
+      <img
+        src="/images/hero-scene.jpg"
+        alt="Vista conceptual de un equipo trabajando frente a una pantalla interactiva del Hub"
+        width="1280"
+        height="598"
+        fetchpriority="high"
+        class="block w-full h-full object-cover object-[83%_50%] sm:object-[69%_50%] lg:object-[76%_50%]"
+      />
+    </div>
+  </div>
+</section>

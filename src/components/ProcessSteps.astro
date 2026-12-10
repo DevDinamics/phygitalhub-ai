@@ -1,0 +1,139 @@
+---
+const steps = [
+  {
+    num: '01',
+    title: 'Descubrir',
+    desc: 'conoce qué puede hacer la IA.',
+    solid: true,
+    gridArea: 'lg:col-start-1 lg:row-start-1',
+  },
+  {
+    num: '02',
+    title: 'Experimentar',
+    desc: 'interactúa con soluciones reales.',
+    solid: false,
+    gridArea: 'lg:col-start-2 lg:row-start-1',
+  },
+  {
+    num: '03',
+    title: 'Identificar',
+    desc: 'reconoce oportunidades para tu negocio.',
+    solid: false,
+    gridArea: 'lg:col-start-3 lg:row-start-1',
+  },
+  {
+    num: '04',
+    title: 'Diseñar',
+    desc: 'define y prototipa posibles soluciones.',
+    solid: false,
+    gridArea: 'lg:col-start-3 lg:row-start-2',
+  },
+  {
+    num: '05',
+    title: 'Desarrollar capacidades',
+    desc: 'prepara a las personas y equipos de tu organización.',
+    solid: false,
+    gridArea: 'lg:col-start-2 lg:row-start-2',
+  },
+  {
+    num: '06',
+    title: 'Materializar',
+    desc: 'conecta con aliados para implementar tus proyectos.',
+    solid: true,
+    gridArea: 'lg:col-start-1 lg:row-start-2',
+  },
+];
+---
+
+<section id="proceso" class="bg-[#101010] text-white py-[clamp(75px,7.5vw,120px)] overflow-hidden">
+  <div class="w-[min(88%,1232px)] mx-auto">
+    <!-- Encabezado idéntico a la captura -->
+    <h2 class="text-[clamp(30px,3.65vw,54px)] font-semibold leading-[1.1] tracking-[-0.045em] max-w-[780px] mb-6 text-balance">
+      De conocer la IA a encontrar cómo aplicarla
+    </h2>
+    <p class="text-[#eeeae7] text-[17px] sm:text-[18px] leading-[1.54] max-w-[740px] text-pretty">
+      Cada empresa tiene retos, necesidades y niveles de madurez tecnológica diferentes. El Phygital Hub busca acompañarte en distintas etapas de ese proceso.
+    </p>
+
+    <!-- Lista de 6 pasos en serpentina -->
+    <ol class="process-grid relative list-none p-0 mt-[35px] lg:mt-[56px] flex flex-col lg:grid lg:grid-cols-3 lg:gap-y-[54px]">
+      {steps.map((step, idx) => (
+        <li
+          tabindex="0"
+          data-step={idx + 1}
+          class:list={[
+            'process-step group relative flex flex-row lg:flex-col items-start lg:items-center text-left lg:text-center gap-[18px] lg:gap-0 pb-[30px] last:pb-0 lg:pb-0 outline-none cursor-pointer',
+            step.gridArea,
+          ]}
+        >
+          {/* Línea vertical conectora en móvil */}
+          {idx < steps.length - 1 && (
+            <span
+              aria-hidden="true"
+              class="lg:hidden absolute top-[24px] bottom-0 left-[24px] w-px bg-[#f77840]/60 group-hover:bg-[#f77840] transition-colors"
+            />
+          )}
+
+          {/* Conectores horizontales y curva en U para Desktop (idénticos al HTML original) */}
+          {(idx === 0 || idx === 1) && (
+            <div
+              aria-hidden="true"
+              class="hidden lg:block absolute left-1/2 top-[30px] w-full border-t border-[#f77840] pointer-events-none"
+            >
+              <span class="absolute right-1/2 -top-[4.5px] w-2 h-2 rotate-45 border-r-2 border-t-2 border-[#f77840] transition-transform duration-300 group-hover:translate-x-2" />
+            </div>
+          )}
+
+          {idx === 2 && (
+            <div
+              aria-hidden="true"
+              class="hidden lg:block absolute left-1/2 top-[30px] w-[48%] h-[calc(100%+54px)] border border-l-0 border-[#f77840] rounded-r-[44px] pointer-events-none"
+            >
+              <span class="absolute right-[-4.5px] top-1/2 -translate-y-1/2 w-2 h-2 rotate-[135deg] border-r-2 border-t-2 border-[#f77840] transition-transform duration-300 group-hover:translate-y-1" />
+            </div>
+          )}
+
+          {(idx === 3 || idx === 4) && (
+            <div
+              aria-hidden="true"
+              class="hidden lg:block absolute right-1/2 top-[30px] w-full border-t border-[#f77840] pointer-events-none"
+            >
+              <span class="absolute left-1/2 -top-[4.5px] w-2 h-2 rotate-[225deg] border-r-2 border-t-2 border-[#f77840] transition-transform duration-300 group-hover:-translate-x-2" />
+            </div>
+          )}
+
+          {/* Círculo numerado */}
+          <span
+            class:list={[
+              'relative z-10 w-[49px] h-[49px] lg:w-[60px] lg:h-[60px] rounded-full grid place-items-center shrink-0 text-[17px] lg:text-[20px] font-semibold lg:mb-[18px] border-[1.5px] border-[#f77840] transition-all duration-300 group-hover:scale-110 group-focus-visible:ring-4 group-focus-visible:ring-[#f77840]/40',
+              step.solid
+                ? 'bg-[#f77840] text-[#101010] shadow-[0_0_24px_rgba(247,120,64,0.35)]'
+                : 'bg-[#101010] text-[#f77840] group-hover:bg-[#f77840] group-hover:text-[#101010]',
+            ]}
+          >
+            {step.num}
+          </span>
+
+          {/* Textos */}
+          <div class="max-w-none lg:max-w-[310px] lg:px-[10px] transition-transform duration-300 lg:group-hover:translate-y-0.5">
+            <b class="block text-white text-[21px] lg:text-[22px] font-semibold leading-[1.22] tracking-[-0.03em] mb-1 lg:mb-2 group-hover:text-[#f77840] transition-colors">
+              {step.title}
+            </b>
+            <p class="text-[#eeeae7]/85 text-[16px] lg:text-[17px] leading-[1.45] text-pretty">
+              {step.desc}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process-grid:hover .process-step:not(:hover) {
+    opacity: 0.72;
+  }
+  .process-step {
+    transition: opacity 0.25s ease;
+  }
+</style>

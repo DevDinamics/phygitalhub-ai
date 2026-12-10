@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar';
+import Hero from '../components/Hero.astro';
+import HubDiagram from '../components/HubDiagram.jsx';
+import Experiences from '../components/Experiences.astro';
+import ServicesGrid from '../components/ServicesGrid';
+import Ecosystem from '../components/Ecosystem.astro';
+import VenueContact from '../components/VenueContact.astro';
+import Footer from '../components/Footer.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import PartnersEcosystem from '../components/PartnersEcosystem.astro';
+---
+
+<Layout title="AI Phygital Hub @ MIND · Guadalajara, Jalisco">
+  <Navbar client:load />
+
+  <main id="principal">
+    <Hero />
+    <HubDiagram />
+    <Experiences />
+    <ServicesGrid client:visible />
+	<ProcessSteps />
+    <Ecosystem />
+	<PartnersEcosystem />
+    <VenueContact />
+  </main>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,58 @@
+---
+import { ArrowUpRight, MapPin } from 'lucide-react';
+import VenueMapCard from './VenueMapCard';
+---
+
+<section id="sede" class="bg-[#f5f5f2] text-[#10100f] py-[clamp(56px,6vw,92px)] border-t border-[#dcdcd9]">
+  <div class="w-[min(88%,1232px)] mx-auto grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-8 lg:gap-[5%] items-center">
+    <div>
+      <h2 class="text-[clamp(32px,3.8vw,52px)] font-semibold tracking-[-0.045em] leading-[1.08] mb-7 text-balance">
+        Conoce la sede
+      </h2>
+
+      <h3 class="text-[20px] sm:text-[22px] font-bold tracking-[-0.03em] leading-[1.2] text-[#10100f] mb-1">
+        MIND
+      </h3>
+      <p class="text-[#535352] text-[16px] sm:text-[17px] leading-[1.45]">
+        Guadalajara, Jalisco
+      </p>
+      <p class="text-[#535352] text-[16px] sm:text-[17px] leading-[1.45] mt-0.5">
+        Av. Faro 2350, Verde Valle, 44550
+      </p>
+
+      <a
+        href="https://maps.google.com/?q=MIND+Mexico+Innovacion+y+Diseno+Guadalajara"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group inline-flex items-center gap-3 mt-6 px-5 py-3.5 rounded-[8px] bg-[#1d1b1a] hover:bg-[#393634] text-white text-[15px] sm:text-[16px] font-semibold transition-all duration-200"
+      >
+        <span>Abrir en Google Maps</span>
+        <ArrowUpRight className="w-4 h-4 text-[#f77840] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </a>
+    </div>
+
+    <VenueMapCard client:visible />
+  </div>
+</section>
+
+<section id="contacto" class="bg-[#101010] text-white py-[clamp(75px,7.5vw,120px)] text-center">
+  <div class="w-[min(88%,1232px)] mx-auto">
+    <h2 class="text-[clamp(32px,3.8vw,54px)] font-semibold tracking-[-0.045em] leading-[1.1] max-w-[800px] mx-auto mb-5 text-balance">
+      Da el siguiente paso con inteligencia artificial
+    </h2>
+    <p class="text-[#eeeae7] text-[17px] sm:text-[18px] leading-[1.54] max-w-[665px] mx-auto mb-8 text-pretty">
+      Agenda una visita al Phygital Hub o conecta con nuestro equipo para explorar cómo llevar la IA a tu empresa.
+    </p>
+    <a
+      href="mailto:partnertech@qualtop.com"
+      class="group inline-flex items-center gap-3 bg-[#f77840] hover:bg-[#ff996b] text-[#100e0d] font-bold text-[16px] sm:text-[17px] px-7 py-4 rounded-[8px] transition-colors"
+    >
+      <span>Contactar al equipo</span>
+      <ArrowUpRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+    </a>
+    <div class="flex items-center justify-center gap-2 text-sm text-[#eeeae7] mt-6">
+      <MapPin className="w-4 h-4 text-[#f77840]" />
+      <span>MIND · Guadalajara, Jalisco</span>
+    </div>
+  </div>
+</section>
