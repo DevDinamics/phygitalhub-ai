@@ -7,7 +7,7 @@ interface ServiceItem {
   description: string;
   image: string;
   alt: string;
-  imageStyle?: 'default' | 'labs' | 'office' | 'qopa';
+  imageStyle?: 'default' | 'labs' | 'office' | 'qopa' | 'totem';
 }
 
 const services: ServiceItem[] = [
@@ -26,6 +26,7 @@ const services: ServiceItem[] = [
       'Experiencia interactiva impulsada por avatares e inteligencia artificial conversacional que da la bienvenida, orienta a los visitantes y muestra aplicaciones reales en atención al cliente.',
     image: '/images/img-3.webp',
     alt: 'Tótem interactivo de recepción inteligente con DOMA',
+    imageStyle: 'totem',
   },
   {
     id: 'aceleradora',
@@ -93,6 +94,7 @@ export default function ServicesGrid() {
           {services.map((service) => {
             const isExpanded = !!expandedIds[service.id];
             const isQopa = service.imageStyle === 'qopa';
+            const isTotem = service.imageStyle === 'totem';
 
             return (
               <article
@@ -107,6 +109,8 @@ export default function ServicesGrid() {
                   className={`relative w-full aspect-[16/10] min-[481px]:aspect-[6/5] rounded-[12px] overflow-hidden transition-all duration-300 ${
                     isQopa
                       ? 'bg-[#faf8fb] border border-[#eee9f0] p-4 flex items-center justify-center'
+                      : isTotem
+                      ? 'bg-[#f7f7f5] border border-[#ecece8] p-2 flex items-center justify-center'
                       : 'bg-[#f4f4f1]'
                   }`}
                 >
@@ -115,8 +119,8 @@ export default function ServicesGrid() {
                     alt={service.alt}
                     loading="lazy"
                     className={`w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.04] ${
-                      isQopa
-                        ? 'object-contain'
+                      isQopa || isTotem
+                        ? 'object-contain object-top'
                         : service.imageStyle === 'labs'
                         ? 'object-cover object-[72%_50%]'
                         : service.imageStyle === 'office'
