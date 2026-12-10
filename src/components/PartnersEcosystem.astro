@@ -2,45 +2,51 @@
 const partners = [
   {
     name: 'MIND México Innovación y Diseño',
+    shortLabel: 'MIND',
     role: 'Vinculación industrial.',
     href: 'https://mindmexico.com',
-    logo: '/images/partner-mind.png',
-    widthClass: 'w-[140px] sm:w-[157px] brightness-[0.12]',
+    logo: '/images/img-8.png',
+    widthClass: 'w-[48px] sm:w-[56px] max-h-[56px] sm:max-h-[64px] mix-blend-multiply',
   },
   {
     name: 'Qualtop',
+    shortLabel: 'QUALTOP',
     role: 'Consultoria e ingeniería.',
     href: 'https://qualtop.com',
-    logo: '/images/partner-qualtop.png',
-    widthClass: 'w-[180px] sm:w-[212px]',
+    logo: '/images/img-9.webp',
+    widthClass: 'w-[175px] sm:w-[212px] max-h-[54px] sm:max-h-[62px] mix-blend-multiply',
   },
   {
     name: 'DOMA',
+    shortLabel: 'doma',
     role: 'IA conversacional.',
     href: 'https://domahumans.com',
-    logo: '/images/partner-doma.png',
-    widthClass: 'w-[150px] sm:w-[178px]',
+    logo: '/images/img-10.webp',
+    widthClass: 'w-[130px] sm:w-[156px] max-h-[48px] sm:max-h-[56px] mix-blend-multiply',
   },
   {
     name: 'Google Cloud',
+    shortLabel: 'Google Cloud',
     role: 'Tecnología e infraestructura.',
     href: 'https://cloud.google.com',
-    logo: '/images/partner-google-cloud.png',
-    widthClass: 'w-[165px] sm:w-[193px]',
+    logo: '/images/Google Cloud.svg',
+    widthClass: 'w-[155px] sm:w-[186px] max-h-[52px] sm:max-h-[60px]',
   },
   {
     name: 'ORACLE',
+    shortLabel: 'ORACLE',
     role: 'Tecnología empresarial.',
     href: 'https://www.oracle.com',
-    logo: '/images/partner-oracle.png',
-    widthClass: 'w-[145px] sm:w-[162px]',
+    logo: '/images/Oracle_ideA555_no_0.svg',
+    widthClass: 'w-[170px] sm:w-[205px] max-h-[34px] sm:max-h-[40px]',
   },
   {
     name: 'Tecnológico de Monterrey',
+    shortLabel: 'Tecnológico de Monterrey',
     role: 'Conocimiento y talento.',
     href: 'https://tec.mx',
-    logo: '/images/partner-tec.png',
-    widthClass: 'w-[165px] sm:w-[196px]',
+    logo: '/images/tec-de-monterrey-logo-png_seeklogo-330405.png',
+    widthClass: 'w-[155px] sm:w-[188px] max-h-[54px] sm:max-h-[62px] mix-blend-multiply',
   },
 ];
 
@@ -65,7 +71,6 @@ const formulaParts = [
       El Phygital Hub reúne las capacidades de empresas tecnológicas, instituciones académicas y organismos empresariales para acercar el conocimiento y la innovación a las empresas de Jalisco.
     </p>
 
-    <!-- Grid 3x2 de Aliados -->
     <div class="partners-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#dfdfdc] border border-[#dfdfdc] rounded-[16px] overflow-hidden mt-[44px] mb-[26px]">
       {partners.map((partner) => (
         <a
@@ -75,7 +80,6 @@ const formulaParts = [
           aria-label={`${partner.name} — ${partner.role}`}
           class="partner-card relative bg-white hover:bg-[#fff8f3] focus-visible:bg-[#fff8f3] text-[#454441] flex flex-col items-center text-center gap-[17px] px-4 pt-7 pb-8 sm:px-5 sm:pt-8 sm:pb-9 text-[15px] sm:text-[16px] leading-[1.4] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#c44312] focus-visible:-outline-offset-2 group"
         >
-          {/* Flecha diagonal superior derecha */}
           <span
             aria-hidden="true"
             class="w-[14px] h-[14px] bg-[#65625f] group-hover:bg-[#fe490e] group-focus-visible:bg-[#fe490e] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 absolute right-[15px] top-[15px]"
@@ -83,15 +87,21 @@ const formulaParts = [
           />
 
           <div class="h-[72px] sm:h-[86px] w-full flex items-center justify-center overflow-hidden">
-            <img
-              src={partner.logo}
-              alt={partner.name}
-              loading="lazy"
-              class:list={[
-                'max-w-[90%] h-auto object-contain transition-transform duration-300 group-hover:scale-105',
-                partner.widthClass,
-              ]}
-            />
+            {partner.logo ? (
+              <img
+                src={partner.logo}
+                alt={partner.name}
+                loading="lazy"
+                class:list={[
+                  'max-w-[90%] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105',
+                  partner.widthClass,
+                ]}
+              />
+            ) : (
+              <span class="text-xl sm:text-2xl font-bold tracking-tight text-[#10100f] transition-transform duration-300 group-hover:scale-105">
+                {partner.shortLabel}
+              </span>
+            )}
           </div>
 
           <span class="text-[#454441]">{partner.role}</span>
@@ -99,12 +109,10 @@ const formulaParts = [
       ))}
     </div>
 
-    <!-- Texto de vinculación inferior -->
     <p class="text-[#535352] text-[16px] leading-[1.54] text-center max-w-none text-pretty">
       Vinculación con cámaras industriales, organismos empresariales y el ecosistema emprendedor.
     </p>
 
-    <!-- Barra de fórmula -->
     <div
       role="note"
       aria-label="Fórmula del ecosistema"
@@ -112,14 +120,14 @@ const formulaParts = [
     >
       <div class="grid grid-cols-1 sm:grid-cols-2 xl:flex xl:flex-wrap items-center justify-center gap-2.5 xl:gap-[0.38em] w-full xl:w-auto">
         {formulaParts.map((part, i) => (
-          <Fragment key={part.label}>
+          <>
             <span class="px-2 py-0.5 rounded-md transition-colors hover:bg-[#f8e7cf]/60">
               {part.label} <strong class="text-[#b63505] font-bold block xl:inline">{part.highlight}</strong>
             </span>
             {i < formulaParts.length - 1 && (
               <span aria-hidden="true" class="hidden xl:inline text-[#172537]/60">+</span>
             )}
-          </Fragment>
+          </>
         ))}
       </div>
 
