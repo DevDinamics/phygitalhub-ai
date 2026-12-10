@@ -4,32 +4,61 @@ const links = [
   { label: 'Experiencias', href: '#experiencias' },
   { label: 'Tecnología y servicios', href: '#servicios' },
   { label: 'Ecosistema', href: '#ecosistema' },
-  { label: 'Sede', href: '#sede' },
+  { label: 'Contacto', href: '#contacto' },
 ];
 ---
 
-<footer class="bg-[#0e0d0c] text-neutral-400 border-t border-white/10 py-14">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-      <a href="#inicio">
-        <img src="/images/logo.png" alt="AI Phygital Hub" class="h-8 w-auto" />
+<footer class="bg-[#0e0d0c] text-neutral-400 border-t border-white/10 pt-12 pb-10">
+  <div class="w-[min(88%,1232px)] mx-auto">
+    {/* Fila superior: Logo + Título y subtítulo */}
+    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7">
+      <a
+        href="#inicio"
+        class="shrink-0 group focus-visible:outline-2 focus-visible:outline-[#ff7845] focus-visible:outline-offset-4 rounded-lg"
+      >
+        <img
+          src="/images/Ai%20Phygital%20HUB_Blanco.png"
+          alt="AI Phygital Hub @ MIND"
+          class="h-11 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+        />
       </a>
-      <p class="text-sm text-neutral-300">
-        Centro de innovación en inteligencia artificial · MIND Guadalajara, Jalisco.
-      </p>
+
+      <div class="min-w-0">
+        <p class="text-white font-semibold text-lg sm:text-xl tracking-tight leading-snug">
+          AI Phygital Hub @ MIND
+        </p>
+        <p class="text-sm sm:text-[15px] text-neutral-400 mt-0.5">
+          Centro de innovación aplicada en inteligencia artificial.
+        </p>
+      </div>
     </div>
 
-    <nav class="flex flex-wrap gap-x-8 gap-y-2 my-8 py-4 border-y border-white/10 text-sm">
+    {/* Barra de navegación intermedia */}
+    <nav
+      aria-label="Navegación del pie de página"
+      class="flex flex-wrap items-center gap-x-7 sm:gap-x-9 gap-y-3 my-8 py-4 border-y border-white/15 text-sm sm:text-[15px] font-medium text-neutral-200"
+    >
       {links.map((link) => (
-        <a href={link.href} class="hover:text-[#fe490e] transition-colors">
+        <a
+          href={link.href}
+          class="hover:text-[#fe490e] transition-colors duration-200 py-1"
+        >
           {link.label}
         </a>
       ))}
     </nav>
 
-    <div class="flex flex-col sm:flex-row justify-between gap-2 text-xs text-neutral-500">
-      <small>© {new Date().getFullYear()} phygitalhub.ai. Todos los derechos reservados.</small>
-      <small>partnertech@qualtop.com</small>
+    {/* Línea inferior de copyright y contacto */}
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm text-neutral-400">
+      <small class="text-xs sm:text-sm text-neutral-400">
+        © {new Date().getFullYear()} AI Phygital Hub @ MIND.
+      </small>
+      <a
+        href="mailto:partnertech@qualtop.com"
+        class="hover:text-[#fe490e] transition-colors duration-200"
+      >
+        partnertech@qualtop.com
+      </a>
     </div>
   </div>
 </footer>
