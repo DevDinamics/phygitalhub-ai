@@ -1,125 +1,264 @@
 ---
-const partners = [
+const institutionalPartners = [
   {
-    name: 'MIND México Innovación y Diseño',
-    shortLabel: 'MIND',
-    role: 'Innovación empresarial',
-    href: 'https://mindmexico.com',
-    logo: '/images/image.png',
-    widthClass: 'w-[140px] sm:w-[165px] max-h-[72px] sm:max-h-[82px] mix-blend-multiply',
+    name: 'Consejo de Cámaras Industriales de Jalisco',
+    shortLabel: 'CCIJ',
+    href: 'https://ccij.org.mx',
+    logo: '/images/industriales.webp',
+    sizeClass: 'h-[58px] sm:h-[68px] max-w-[155px] mix-blend-multiply',
   },
   {
-    name: 'Qualtop',
-    shortLabel: 'QUALTOP',
-    role: 'Consultoria e ingeniería.',
+    name: 'Fundación Q',
+    shortLabel: 'fundación Q',
     href: 'https://qualtop.com',
-    logo: '/images/img-9.webp',
-    widthClass: 'w-[175px] sm:w-[212px] max-h-[54px] sm:max-h-[62px] mix-blend-multiply',
+    logo: '/images/Google%20Cloud.webp',
+    sizeClass: 'h-[34px] sm:h-[40px] max-w-[175px] mix-blend-multiply',
   },
   {
-    name: 'DOMA',
-    shortLabel: 'doma',
-    role: 'IA conversacional.',
-    href: 'https://domahumans.com',
-    logo: '/images/img-10.webp',
-    widthClass: 'w-[130px] sm:w-[156px] max-h-[48px] sm:max-h-[56px] mix-blend-multiply',
+    name: 'Instituto MIND México',
+    shortLabel: 'Instituto MIND México',
+    href: 'https://mindmexico.com',
+    logo: '/images/mind.webp',
+    sizeClass: 'h-[42px] sm:h-[50px] max-w-[175px] mix-blend-multiply',
+  },
+{
+    name: 'MIND · México Innovación y Diseño',
+    shortLabel: 'MIND',
+    href: 'https://mindmexico.com',
+    logo: '/images/mind-2.png',
+    sizeClass: 'h-[58px] sm:h-[68px] max-w-[155px] brightness-0 mix-blend-multiply',
   },
   {
-    name: 'Google Cloud',
-    shortLabel: 'Google Cloud',
-    role: 'Tecnología e infraestructura.',
-    href: 'https://cloud.google.com',
-    logo: '/images/Google Cloud.svg',
-    widthClass: 'w-[155px] sm:w-[186px] max-h-[52px] sm:max-h-[60px]',
-  },
-  {
-    name: 'ORACLE',
-    shortLabel: 'ORACLE',
-    role: 'Tecnología empresarial.',
-    href: 'https://www.oracle.com',
-    logo: '/images/Oracle_ideA555_no_0.svg',
-    widthClass: 'w-[170px] sm:w-[205px] max-h-[34px] sm:max-h-[40px]',
-  },
-  {
-    name: 'Tecnológico de Monterrey',
-    shortLabel: 'Tecnológico de Monterrey',
-    role: 'Conocimiento y talento.',
-    href: 'https://tec.mx',
-    logo: '/images/tec-de-monterrey-logo-png_seeklogo-330405.png',
-    widthClass: 'w-[155px] sm:w-[188px] max-h-[54px] sm:max-h-[62px] mix-blend-multiply',
+    name: 'CANIETI',
+    shortLabel: 'canieti',
+    href: 'https://canieti.org',
+    logo: '/images/canieti.webp',
+    sizeClass: 'h-[44px] sm:h-[52px] max-w-[165px] mix-blend-multiply',
   },
 ];
 
-const formulaParts = [
-  { label: 'Tecnología', highlight: '(Google/Qualtop)' },
-  { label: 'Innovación', highlight: '(MIND)' },
-  { label: 'Músculo', highlight: '(CCIJ)' },
-  { label: 'Ecosistema', highlight: '(CANIETI)' },
+const techPartners = [
+  {
+    name: 'ORACLE',
+    href: 'https://www.oracle.com',
+    logo: '/images/oracle.svg',
+    sizeClass: 'h-[26px] sm:h-[30px] max-w-[190px]',
+  },
+  {
+    name: 'Qualtop',
+    href: 'https://qualtop.com',
+    logo: '/images/qualtop.webp',
+    sizeClass: 'h-[38px] sm:h-[44px] max-w-[195px] mix-blend-multiply',
+  },
+  {
+    name: 'DOMA',
+    href: 'https://domahumans.com',
+    logo: '/images/doma.webp',
+    sizeClass: 'h-[34px] sm:h-[40px] max-w-[160px] mix-blend-multiply',
+  },
+  {
+    name: 'Google Cloud',
+    href: 'https://cloud.google.com',
+    logo: '/images/g-cloud.svg',
+    sizeClass: 'h-[38px] sm:h-[44px] max-w-[190px]',
+  },
+
 ];
 ---
 
 <section
   id="aliados"
-  class="bg-white text-[#10100f] py-[clamp(75px,7.5vw,120px)] border-t border-[#dcdcd9]"
+  class="bg-white text-[#10100f] py-[clamp(75px,7.5vw,120px)] border-t border-[#dcdcd9] overflow-hidden"
 >
   <div class="w-[min(88%,1232px)] mx-auto">
-    <h2 class="text-[clamp(30px,3.65vw,54px)] font-semibold leading-[1.1] tracking-[-0.045em] max-w-[920px] mb-5 text-balance">
-      La innovación crece cuando trabajamos juntos
+    {/* Encabezado idéntico con aparición suave */}
+    <h2
+      data-reveal
+      class="reveal-item text-[clamp(32px,3.8vw,54px)] font-semibold leading-[1.08] tracking-[-0.045em] max-w-[820px] mb-5 text-balance"
+    >
+      La innovación crece <span class="block text-[#e7430c]">cuando trabajamos juntos</span>
     </h2>
 
-    <p class="text-[#535352] text-[17px] sm:text-[18px] leading-[1.54] max-w-[740px] text-pretty">
+    <p
+      data-reveal
+      style="--delay: 90ms;"
+      class="reveal-item text-[#535352] text-[17px] sm:text-[18px] leading-[1.54] max-w-[760px] text-pretty"
+    >
       El Phygital Hub reúne las capacidades de empresas tecnológicas, instituciones académicas y organismos empresariales para acercar el conocimiento y la innovación a las empresas de Jalisco.
     </p>
 
-    <div class="partners-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#dfdfdc] border border-[#dfdfdc] rounded-[16px] overflow-hidden mt-[44px] mb-[26px]">
-      {partners.map((partner) => (
+    {/* Grid superior de 5 columnas con efecto spotlight y entrada escalonada */}
+    <div
+      data-reveal
+      style="--delay: 160ms;"
+      class="reveal-item partners-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-[#e3e3df] border border-[#e3e3df] rounded-[16px] overflow-hidden mt-[44px] shadow-[0_1px_2px_rgba(16,16,15,0.03)]"
+    >
+      {institutionalPartners.map((partner, idx) => (
         <a
           href={partner.href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${partner.name} — ${partner.role}`}
-          class="partner-card relative bg-white hover:bg-[#fff8f3] focus-visible:bg-[#fff8f3] text-[#454441] flex flex-col items-center text-center gap-[17px] px-4 pt-7 pb-8 sm:px-5 sm:pt-8 sm:pb-9 text-[15px] sm:text-[16px] leading-[1.4] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#c44312] focus-visible:-outline-offset-2 group"
+          aria-label={partner.name}
+          style={`--card-delay: ${180 + idx * 65}ms;`}
+          class="partner-cell relative bg-white hover:bg-[#fff8f3] transition-all duration-300 h-[126px] sm:h-[148px] px-5 flex items-center justify-center group focus-visible:outline-2 focus-visible:outline-[#c44312] focus-visible:-outline-offset-2 last:col-span-2 sm:last:col-span-1"
         >
+          {/* Acento superior sutil al hacer hover */}
           <span
             aria-hidden="true"
-            class="w-[14px] h-[14px] bg-[#65625f] group-hover:bg-[#fe490e] group-focus-visible:bg-[#fe490e] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 absolute right-[15px] top-[15px]"
-            style="clip-path: polygon(10% 0, 100% 0, 100% 90%, 88% 90%, 88% 21%, 9% 100%, 0 91%, 79% 12%, 10% 12%);"
+            class="absolute inset-x-6 top-0 h-[2px] bg-[#fe490e] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center rounded-full"
           />
 
-          <div class="h-[72px] sm:h-[86px] w-full flex items-center justify-center overflow-hidden">
-            {partner.logo ? (
-              <img
-                src={partner.logo}
-                alt={partner.name}
-                loading="lazy"
-                class:list={[
-                  'max-w-[90%] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105',
-                  partner.widthClass,
-                ]}
-              />
-            ) : (
-              <span class="text-xl sm:text-2xl font-bold tracking-tight text-[#10100f] transition-transform duration-300 group-hover:scale-105">
-                {partner.shortLabel}
-              </span>
-            )}
-          </div>
-
-          <span class="text-[#454441]">{partner.role}</span>
+          <img
+            src={partner.logo}
+            alt={partner.name}
+            loading="lazy"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            class:list={[
+              'w-auto object-contain transition-transform duration-300 ease-out group-hover:scale-105 group-hover:-translate-y-0.5',
+              partner.sizeClass,
+            ]}
+          />
+          <span
+            style="display: none;"
+            class="text-base sm:text-lg font-bold tracking-tight text-[#10100f] text-center"
+          >
+            {partner.shortLabel}
+          </span>
         </a>
       ))}
     </div>
 
-    <p class="text-[#535352] text-[16px] leading-[1.54] text-center max-w-none text-pretty">
-      Vinculación con cámaras industriales, organismos empresariales y el ecosistema emprendedor.
-    </p>
+    {/* Subtítulo de Partners y aliados tecnológicos */}
+    <h3
+      data-reveal
+      style="--delay: 240ms;"
+      class="reveal-item text-center text-[20px] sm:text-[23px] font-semibold tracking-[-0.03em] text-[#10100f] mt-14 sm:mt-16 mb-8 sm:mb-10"
+    >
+      Partners y aliados tecnológicos
+    </h3>
+  </div>
+
+  {/* Tira horizontal de partners (Marquee continuo con pausa al hover) */}
+  <div
+    data-reveal
+    style="--delay: 300ms;"
+    class="reveal-item marquee-wrapper relative w-full max-w-[1440px] mx-auto overflow-hidden py-3"
+  >
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-white to-transparent z-10"
+    />
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 bg-gradient-to-l from-white to-transparent z-10"
+    />
+
+    <div class="marquee-track flex w-max items-center">
+      {[0, 1].map((dupIndex) => (
+        <div
+          aria-hidden={dupIndex === 1 ? 'true' : undefined}
+          class="flex items-center gap-12 sm:gap-20 px-6 sm:px-10 shrink-0"
+        >
+          {techPartners.map((partner) => (
+            <a
+              href={partner.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabindex={dupIndex === 1 ? -1 : undefined}
+              aria-label={dupIndex === 0 ? partner.name : undefined}
+              class="flex items-center justify-center shrink-0 opacity-90 hover:opacity-100 transition-all duration-300 hover:scale-105"
+            >
+              <img
+                src={partner.logo}
+                alt={dupIndex === 0 ? partner.name : ''}
+                loading="lazy"
+                class:list={['w-auto object-contain', partner.sizeClass]}
+              />
+            </a>
+          ))}
+        </div>
+      ))}
+    </div>
   </div>
 </section>
 
+<script>
+  const setupAliadosReveal = () => {
+    const section = document.getElementById('aliados');
+    if (!section) return;
+
+    const items = section.querySelectorAll<HTMLElement>('[data-reveal]');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    items.forEach((el) => observer.observe(el));
+  };
+
+  setupAliadosReveal();
+  document.addEventListener('astro:page-load', setupAliadosReveal);
+</script>
+
 <style>
-  .partners-grid:hover .partner-card:not(:hover) {
-    opacity: 0.78;
+  /* Scroll Reveal suave */
+  .reveal-item {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
   }
-  .partner-card {
-    transition: opacity 0.2s ease, background-color 0.2s ease;
+
+  .reveal-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Efecto spotlight en las 5 tarjetas institucionales */
+  .partners-grid:hover .partner-cell:not(:hover) {
+    opacity: 0.72;
+  }
+
+  /* Marquee continuo */
+  @keyframes partners-marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .marquee-track {
+    animation: partners-marquee 26s linear infinite;
+  }
+
+  .marquee-wrapper:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-item {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .marquee-track {
+      animation: none;
+      width: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .marquee-track > div:nth-child(2) {
+      display: none;
+    }
   }
 </style>
