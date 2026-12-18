@@ -50,7 +50,7 @@ const services: ServiceItem[] = [
     title: 'Google & Oracle Labs',
     description:
       'Entornos de experimentación y arquitectura con tecnologías de nube, datos e inteligencia artificial empresarial para validar casos de uso de alto impacto.',
-    image: '/images/04-IA-industrias.webp',
+    image: '/images/05-Google-Oracle-Labs.webp',
     alt: 'Sesión técnica en Google & Oracle Labs',
     imageStyle: 'labs',
   },
@@ -118,7 +118,7 @@ export default function ServicesGrid() {
                         : isTotem
                         ? 'object-cover object-[50%_20%]'
                         : service.imageStyle === 'labs'
-                        ? 'object-cover object-[92%_50%]'
+                        ? 'object-cover object-[62%_50%]'
                         : service.imageStyle === 'office'
                         ? 'object-cover object-[50%_1%]'
                         : 'object-cover object-center'
